@@ -36,7 +36,7 @@ def roles_required(*papeis_permitidos):
          return decorated_function
      return decorator
 #Interface de autenticação
-@app.route('/', methods=['GET', 'POST'])
+@app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
         email = request.form.get('email')
@@ -51,7 +51,7 @@ def login():
 
         if usuario_resultado and usuario_resultado.check_password(senha):
             login_user(usuario_resultado)
-            return redirect(url_for('index'))
+            return redirect(url_for('inicio'))
         else:
             flash('Falha na autenticação: Email e senha inválidos!', 'error')
 
@@ -109,9 +109,13 @@ def registro():
 
     return render_template('registro.html')
 
-@app.route('/index')
+@app.route('/')
 def index():
     return render_template('index.html')
+
+@app.route('/inicio')
+def inicio():
+    return render_template('inicio.html')
 
 if __name__ == "__main__":
     app.run(debug=True)
