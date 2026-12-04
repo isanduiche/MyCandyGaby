@@ -1,0 +1,239 @@
+/* CONFIGURAÇÕES GERAIS E FUNDO LISTRADO RETRÔ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    color: #4a4a4a;
+    /* Efeito de listras diagonais cinzas bem sutis */
+    background-color: #f2f2f2;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        #f7f7f7,
+        #f7f7f7 10px,
+        #ececec 10px,
+        #ececec 20px
+    );
+}
+
+.container {
+    width: 980px;
+    margin: 20px auto;
+}
+
+/* CABEÇALHO */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: #d93662;
+    text-shadow: 2px 2px 0px #ffffff;
+    transform: rotate(-3deg);
+}
+
+.logo span {
+    font-size: 32px;
+    color: #8c2340;
+}
+
+/* CAIXA DE LOGIN */
+.login-box {
+    background: #e6e6e6;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #d4d4d4;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.login-box input {
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 12px;
+    width: 130px;
+}
+
+.btn-ok {
+    background: #d93662;
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-weight: bold;
+    font-size: 11px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* MENU ESTILO FITA RECORTADA (ZIGUE-ZAGUE) */
+.menu {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0 25px 0;
+    padding-left: 10px;
+}
+
+.aba {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 22px;
+    text-decoration: none;
+    color: white;
+    background-color: #e87a96;
+    padding: 6px 26px 10px 26px;
+    letter-spacing: 1px;
+    transition: transform 0.2s, background-color 0.2s;
+    /* Recorte em zigue-zague na borda inferior */
+    clip-path: polygon(
+        0% 0%, 100% 0%, 100% 88%,
+        95% 100%, 90% 88%, 85% 100%, 80% 88%, 75% 100%, 70% 88%,
+        65% 100%, 60% 88%, 55% 100%, 50% 88%, 45% 100%, 40% 88%,
+        35% 100%, 30% 88%, 25% 100%, 20% 88%, 15% 100%, 10% 88%,
+        5% 100%, 0% 88%
+    );
+}
+
+.aba:hover, .aba.ativa {
+    background-color: #d93662;
+    transform: translateY(-3px);
+}
+
+/* LAYOUT PRINCIPAL */
+.conteudo-principal {
+    display: flex;
+    gap: 20px;
+}
+
+.coluna-jogo {
+    width: 720px;
+}
+
+/* BARRA DE STATUS */
+.barra-status {
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #dcdcdc;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+/* PALCO DO JOGO / CENÁRIO */
+.palco-visual-novel {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    background-color: #dbe6f0; /* Substitua por background-image: url('seu-cenario.jpg'); */
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* CAIXA DE DIÁLOGO TRANSLÚCIDA À ESQUERDA */
+.caixa-dialogo {
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    width: 185px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.caixa-dialogo p {
+    margin-bottom: 10px;
+}
+
+/* CAIXA DE ESCOLHAS INFERIOR */
+.caixa-escolhas {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: rgba(255, 255, 255, 0.92);
+    border-top: 3px solid #e87a96;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 20px;
+}
+
+.mini-avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: 3px solid #d93662;
+    background: #f9d6df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #d93662;
+    flex-shrink: 0;
+}
+
+.caixa-escolhas ul {
+    list-style: none;
+    width: 100%;
+}
+
+.caixa-escolhas li {
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 15px;
+    transition: background 0.2s;
+}
+
+.caixa-escolhas li:hover {
+    background: #fce4ec;
+}
+
+.caixa-escolhas span {
+    color: #2e8b57;
+    font-weight: bold;
+}
+
+/* COLUNA DO AVATAR (DIREITA) */
+.coluna-avatar {
+    width: 240px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.placeholder-avatar {
+    width: 220px;
+    height: 520px;
+    border: 2px dashed #d93662;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #d93662;
+    font-size: 14px;
+    margin-top: -15px; /* Faz o avatar sobrepor levemente a linha do menu */
+}
