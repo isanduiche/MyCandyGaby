@@ -36,7 +36,7 @@ def roles_required(*papeis_permitidos):
          return decorated_function
      return decorator
 #Interface de autenticação
-@app.route('/', methods=['GET', 'POST'])
+@app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
         email = request.form.get('email')
