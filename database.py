@@ -4,7 +4,7 @@ from sqlalchemy.sql import func
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
 
-engine = create_engine("mysql+pymysql://root:senaisp@10.135.232.18:3306/mycandygaby")
+engine = create_engine("mysql+pymysql://candy:senaisp@10.135.232.18:3306/mycandygaby")
 
 db_session = scoped_session(sessionmaker(bind=engine))
 
