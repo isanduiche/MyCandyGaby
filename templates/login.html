@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>My Candy Gaby</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+<body class="body">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+        {% if registro %}
+            <form class="form-login" method="POST" action="{{ url_for('registro') }}">
+
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" name="nome" required>
+                    <br>
+
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                    <br>
+
+                    <label for="senha">Palavra-passe *</label>
+                    <input type="password" id="senha" name="senha" required>
+                    <br>
+
+                    <button type="submit" class="botao">𝑹𝒆𝒈𝒊𝒔𝒕𝒓𝒂𝒓</button>
+                    <div class="botao">
+                        <a href="{{ url_for('login') }}" class="botao botao-secundario">Já tenho conta</a>
+                    </div>
+
+
+            </form>
+        {% else %}
+            <form class="form-login" method="POST" action="{{ url_for('login') }}">
+
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                    <br>
+
+                    <label for="senha">Palavra-passe *</label>
+                    <input type="password" id="senha" name="senha" required>
+                    <br>
+
+                    <div class="botao_login">
+                        <button type="submit" class="botao">𝑬𝒏𝒕𝒓𝒂𝒓</button>
+                    </div>
+
+                    <div class="botao">
+                        <a href="{{ url_for('login', registro=True) }}" class=" botao-secundario">Criar Conta</a>
+                    </div>
+
+
+            </form>
+        {% endif %}
+
+
+</body>
+</html>
