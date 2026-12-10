@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -6,7 +5,6 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Fundo com degradê creme/caramelo e estampa sutil de bolinhas */
 .body {
   position: relative;
   overflow: hidden;
@@ -17,7 +15,6 @@
   justify-content: center;
   align-items: center;
   padding: 20px;
-
   background-color: #f7ede2;
   background-image:
     radial-gradient(#d6282822 2px, transparent 2px),
@@ -26,7 +23,7 @@
   background-position: 0 0, 20px 20px;
 }
 
-/* Corações decorativos flutuando no fundo (em CSS puro, sem precisar mexer no HTML) */
+
 .body::before,
 .body::after {
   content: "♥";
@@ -57,7 +54,6 @@
   50% { transform: translateY(-20px) rotate(-5deg); }
 }
 
-/* Mensagens Flash do Flask */
 .flash {
   position: relative;
   z-index: 2;
@@ -85,14 +81,13 @@
   border: 2px solid #40916c;
 }
 
-/* ================= CARD PRINCIPAL (ESTILO CARTEIRINHA SESI) ================= */
 .form-login {
   position: relative;
   z-index: 2;
   background-color: #ffffff;
   width: 100%;
   max-width: 420px;
-  padding: 95px 35px 35px 35px; /* Espaço no topo para o cabeçalho estilizado */
+  padding: 95px 35px 35px 35px;
   border-radius: 28px;
   border: 4px solid #d62828;
   box-shadow:

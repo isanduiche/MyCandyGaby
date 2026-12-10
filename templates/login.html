@@ -15,7 +15,6 @@
   const musicaJogo = document.getElementById('musica-jogo');
   musicaJogo.volume = 0.5;
   musicaJogo.play().catch(() => {
-    // Garante que toque ao clicar para digitar o usuário/senha
     document.addEventListener('click', () => musicaJogo.play(), { once: true });
   });
 </script>
