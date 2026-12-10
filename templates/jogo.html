@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="avatar-container">
+  <img class="camada camada-pele"   src="{{ url_for('static', filename='personagens/pele/' + jogador.genero + '_' + jogador.pele + '.png') }}">
+  <img class="camada camada-roupa"  src="{{ url_for('static', filename='personagens/roupa/' + jogador.genero + '_' + jogador.roupa + '.png') }}">
+  <img class="camada camada-cabelo cor-{{ jogador.cor_cabelo }}" src="{{ url_for('static', filename='personagens/cabelo/' + jogador.cabelo + '.png') }}">
+</div>
+
+</body>
+</html>

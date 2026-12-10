@@ -1,3 +1,4 @@
+import random
 from database import *
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, flash, g, app, session
@@ -6,7 +7,6 @@ from sqlalchemy.exc import SQLAlchemyError
 from flask_login import LoginManager, login_required, login_user, logout_user, current_user
 
 app = Flask(__name__)
-# secret_key - Apenas em momento de criação, em produção deve ser protegida
 app.secret_key = "chave-secreta-mycandygaby"
 
 # Configuração do flask_login
@@ -51,7 +51,7 @@ def login():
 
         if usuario_resultado and usuario_resultado.check_password(senha):
             login_user(usuario_resultado)
-            return redirect(url_for('inicio'))
+            return redirect(url_for('criar_personagem'))
         else:
             flash('Falha na autenticação: Email e senha inválidos!', 'error')
 
@@ -96,7 +96,7 @@ def registro():
             db_session.add(novo_usuario)
             db_session.commit()
             flash('Usuário cadastrado com sucesso!', 'success')
-            return redirect(url_for('login'))
+            return redirect(url_for('jogo'))
         except SQLAlchemyError as e:
             print(f'SQLAlchemyError: {e}')
             flash('Falha no banco de dados!', 'error')
@@ -116,6 +116,65 @@ def index():
 @app.route('/inicio')
 def inicio():
     return render_template('inicio.html')
+
+
+@app.route("/jogar")
+@login_required
+def jogar():
+  if current_user.genero is None:
+    return redirect(url_for("criar_personagem"))
+  return redirect(url_for("jogo"))
+
+
+@app.route("/criar_personagem", methods=["GET", "POST"])
+@login_required
+def criar_personagem():
+  if current_user.genero is not None:
+    return redirect(url_for("jogo"))
+
+  if request.method == "POST":
+    genero = request.form["genero"]
+    pele = request.form["pele"]
+    cabelo = request.form.get("cabelo")
+    cor_cabelo = request.form.get("cor_cabelo")
+    roupa = request.form["roupa"]
+
+    cabelos_fem = ["longo_ondulado", "curto_chanel", "rabo_cavalo"]
+    cabelos_masc = ["curto_baguncado", "cacheado", "topete"]
+    cores_disponiveis = ["preto", "castanho", "loiro", "ruivo"]
+
+    if genero == "aleatorio":
+      genero = random.choice(["feminino", "masculino"])
+      cabelo = random.choice(
+          cabelos_fem if genero == "feminino" else cabelos_masc
+      )
+      cor_cabelo = random.choice(cores_disponiveis)
+    elif genero == "masculino" and cabelo not in cabelos_masc:
+      cabelo = "curto_baguncado"
+    elif genero == "feminino" and cabelo not in cabelos_fem:
+      cabelo = "longo_ondulado"
+
+    current_user.genero = genero
+    current_user.pele = pele
+    current_user.cabelo = cabelo
+    current_user.cor_cabelo = cor_cabelo
+    current_user.roupa = roupa
+    current_user.cena_atual = 1
+
+    db_session.commit(criar_personagem)
+
+    return redirect(url_for("jogo"))
+
+  return render_template("criar_personagem.html")
+
+@app.route("/jogo")
+@login_required
+def jogo():
+  if current_user.genero is None:
+    return redirect(url_for("criar_personagem"))
+
+  return render_template("jogo.html", jogador=current_user)
+
 
 if __name__ == "__main__":
     app.run(debug=True)

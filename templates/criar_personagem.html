@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Personagem</title>
+</head>
+<body class="body">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Criar Personagem</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="body">
+
+  <div class="card">
+    <h2>Crie seu Personagem</h2>
+
+    <form method="POST" class="form-personagem">
+
+      <!-- PREVIEW EM CAMADAS (CONTROLADO SÓ PELO CSS) -->
+      <div class="avatar-container">
+        <!-- Camadas de Pele -->
+        <img class="camada camada-pele pele-feminino-tom1" src="{{ url_for('static', filename='personagens/pele/feminino_tom1.png') }}">
+        <img class="camada camada-pele pele-feminino-tom2" src="{{ url_for('static', filename='personagens/pele/feminino_tom2.png') }}">
+        <img class="camada camada-pele pele-feminino-tom3" src="{{ url_for('static', filename='personagens/pele/feminino_tom3.png') }}">
+        <img class="camada camada-pele pele-feminino-tom4" src="{{ url_for('static', filename='personagens/pele/feminino_tom4.png') }}">
+        <img class="camada camada-pele pele-feminino-tom5" src="{{ url_for('static', filename='personagens/pele/feminino_tom5.png') }}">
+        <img class="camada camada-pele pele-feminino-tom6" src="{{ url_for('static', filename='personagens/pele/feminino_tom6.png') }}">
+
+        <img class="camada camada-pele pele-masculino-tom1" src="{{ url_for('static', filename='personagens/pele/masculino_tom1.png') }}">
+        <img class="camada camada-pele pele-masculino-tom2" src="{{ url_for('static', filename='personagens/pele/masculino_tom2.png') }}">
+        <img class="camada camada-pele pele-masculino-tom3" src="{{ url_for('static', filename='personagens/pele/masculino_tom3.png') }}">
+        <img class="camada camada-pele pele-masculino-tom4" src="{{ url_for('static', filename='personagens/pele/masculino_tom4.png') }}">
+        <img class="camada camada-pele pele-masculino-tom5" src="{{ url_for('static', filename='personagens/pele/masculino_tom5.png') }}">
+        <img class="camada camada-pele pele-masculino-tom6" src="{{ url_for('static', filename='personagens/pele/masculino_tom6.png') }}">
+
+        <!-- Camadas de Uniforme -->
+        <img class="camada camada-roupa roupa-feminino-sesi"   src="{{ url_for('static', filename='personagens/roupa/feminino_sesi.png') }}">
+        <img class="camada camada-roupa roupa-feminino-senai"  src="{{ url_for('static', filename='personagens/roupa/feminino_senai.png') }}">
+        <img class="camada camada-roupa roupa-masculino-sesi"  src="{{ url_for('static', filename='personagens/roupa/masculino_sesi.png') }}">
+        <img class="camada camada-roupa roupa-masculino-senai" src="{{ url_for('static', filename='personagens/roupa/masculino_senai.png') }}">
+
+        <!-- Camadas de Cabelo -->
+        <img class="camada camada-cabelo cabelo-longo_ondulado"  src="{{ url_for('static', filename='personagens/cabelo/longo_ondulado.png') }}">
+        <img class="camada camada-cabelo cabelo-curto_chanel"    src="{{ url_for('static', filename='personagens/cabelo/curto_chanel.png') }}">
+        <img class="camada camada-cabelo cabelo-rabo_cavalo"     src="{{ url_for('static', filename='personagens/cabelo/rabo_cavalo.png') }}">
+        <img class="camada camada-cabelo cabelo-curto_baguncado" src="{{ url_for('static', filename='personagens/cabelo/curto_baguncado.png') }}">
+        <img class="camada camada-cabelo cabelo-cacheado"        src="{{ url_for('static', filename='personagens/cabelo/cacheado.png') }}">
+        <img class="camada camada-cabelo cabelo-topete"          src="{{ url_for('static', filename='personagens/cabelo/topete.png') }}">
+
+        <!-- Caixa Surpresa para Aleatório -->
+        <div class="avatar-misterio">?</div>
+      </div>
+
+      <!-- 1. GÊNERO -->
+      <div class="grupo-opcao">
+        <p class="titulo-opcao">Gênero:</p>
+        <div class="opcoes-botoes">
+          <label class="btn-radio">
+            <input type="radio" name="genero" value="feminino" checked>
+            <span>Feminino</span>
+          </label>
+          <label class="btn-radio">
+            <input type="radio" name="genero" value="masculino">
+            <span>Masculino</span>
+          </label>
+          <label class="btn-radio">
+            <input type="radio" name="genero" value="aleatorio">
+            <span>🎲 Aleatório</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. TOM DE PELE -->
+      <div class="grupo-opcao">
+        <p class="titulo-opcao">Tom de Pele:</p>
+        <div class="opcoes-pele">
+          <label class="btn-pele" title="Muito Claro">
+            <input type="radio" name="pele" value="tom1" checked>
+            <span class="cor-circulo" style="background-color: #fde7d6;"></span>
+          </label>
+          <label class="btn-pele" title="Claro">
+            <input type="radio" name="pele" value="tom2">
+            <span class="cor-circulo" style="background-color: #f3cfa8;"></span>
+          </label>
+          <label class="btn-pele" title="Médio Claro">
+            <input type="radio" name="pele" value="tom3">
+            <span class="cor-circulo" style="background-color: #dfa97a;"></span>
+          </label>
+          <label class="btn-pele" title="Médio Escuro">
+            <input type="radio" name="pele" value="tom4">
+            <span class="cor-circulo" style="background-color: #b87b4b;"></span>
+          </label>
+          <label class="btn-pele" title="Escuro">
+            <input type="radio" name="pele" value="tom5">
+            <span class="cor-circulo" style="background-color: #7c4928;"></span>
+          </label>
+          <label class="btn-pele" title="Retinto">
+            <input type="radio" name="pele" value="tom6">
+            <span class="cor-circulo" style="background-color: #462614;"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 3. CABELOS FEMININOS (SÓ APARECE SE FEMININO ESTIVER MARCADO) -->
+      <div class="grupo-opcao secao-cabelo-fem">
+        <p class="titulo-opcao">Estilo de Cabelo:</p>
+        <div class="opcoes-botoes">
+          <label class="btn-radio">
+            <input type="radio" name="cabelo" value="longo_ondulado" checked>
+            <span>Longo Ondulado</span>
+          </label>
+          <label class="btn-radio">
+            <input type="radio" name="cabelo" value="curto_chanel">
+            <span>Curto Chanel</span>
+          </label>
+          <label class="btn-radio">
+            <input type="radio" name="cabelo" value="rabo_cavalo">
+            <span>Rabo de Cavalo</span>
+          </label>
+        </div>
+      </div>
+
+
+      <div class="grupo-opcao secao-cabelo-masc">
+        <p class="titulo-opcao">Estilo de Cabelo:</p>
+        <div class="opcoes-botoes">
+          <label class="btn-radio">
+            <input type="radio" name="cabelo" value="curto_baguncado">
+            <span>Curto Bagunçado</span>
+          </label>
+          <label class="btn-radio">
+            <input type="radio" name="cabelo" value="cacheado">
+            <span>Cacheado</span>
+          </label>
+          <label class="btn-radio">
+            <input type="radio" name="cabelo" value="topete">
+            <span>Topete</span>
+          </label>
+        </div>
+      </div>
+
+        <div class="grupo-opcao">
+          <p class="titulo-opcao">Cor do Cabelo:</p>
+          <div class="opcoes-pele">
+            <label class="btn-pele" title="Preto">
+              <input type="radio" name="cor_cabelo" value="preto">
+              <span class="cor-circulo" style="background-color: #1c1c1c;"></span>
+            </label>
+
+            <label class="btn-pele" title="Castanho">
+              <input type="radio" name="cor_cabelo" value="castanho" checked>
+              <span class="cor-circulo" style="background-color: #5c3824;"></span>
+            </label>
+
+            <label class="btn-pele" title="Loiro">
+              <input type="radio" name="cor_cabelo" value="loiro">
+              <span class="cor-circulo" style="background-color: #e6be6c;"></span>
+            </label>
+
+            <label class="btn-pele" title="Ruivo">
+              <input type="radio" name="cor_cabelo" value="ruivo">
+              <span class="cor-circulo" style="background-color: #b53d1d;"></span>
+            </label>
+          </div>
+        </div>
+
+
+      <div class="grupo-opcao">
+        <p class="titulo-opcao">Uniforme:</p>
+        <div class="opcoes-botoes">
+          <label class="btn-radio">
+            <input type="radio" name="roupa" value="sesi" checked>
+            <span>Polo SESI</span>
+          </label>
+          <label class="btn-radio">
+            <input type="radio" name="roupa" value="senai">
+            <span>SESI / SENAI</span>
+          </label>
+        </div>
+      </div>
+
+        <div class="espaco-cavalinho">
+          <img src="/static/img/cavalinho.jpg" alt="Mascote Cavalinho">
+        </div>
+      <button type="submit" class="btn-confirmar">Confirmar e Jogar</button>
+    </form>
+  </div>
+
+</body>
+</html>
+
+</body>
+</html>

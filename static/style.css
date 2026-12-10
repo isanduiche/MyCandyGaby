@@ -246,8 +246,8 @@ div.botao {
   top: 16px;
   right: 16px;
   z-index: 100;
-  background-color: rgba(247, 237, 226, 0.72); /* Creme translúcido */
-  backdrop-filter: blur(6px); /* Efeito vidro suave */
+  background-color: rgba(247, 237, 226, 0.72);
+  backdrop-filter: blur(6px);
   color: #1d3557;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-size: 12px;
@@ -266,4 +266,313 @@ div.botao {
   background-color: #1d3557;
   color: #ffffff;
   border-color: #d62828;
+}
+
+
+
+.card {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(29, 53, 87, 0.15);
+  border: 2px solid #e6394622;
+  padding: 28px 32px;
+  width: 100%;
+  max-width: 820px;
+  box-sizing: border-box;
+}
+
+.card h2 {
+  text-align: center;
+  color: #1d3557;
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 22px;
+  border-bottom: 2px solid #f7ede2;
+  padding-bottom: 12px;
+}
+
+
+.form-personagem {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .form-personagem {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.coluna-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #fdf8f2 0%, #f3e5d8 100%);
+  border: 2px solid #e0cbb8;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.avatar-container {
+  position: relative;
+  width: 220px;
+  height: 340px;
+}
+
+.camada {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.camada-pele   { z-index: 1; }
+.camada-roupa  { z-index: 2; }
+.camada-cabelo { z-index: 3; }
+
+.avatar-misterio {
+  display: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px dashed #1d3557;
+  color: #1d3557;
+  font-size: 72px;
+  font-weight: bold;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.coluna-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grupo-opcao {
+  background: #fafafa;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.titulo-opcao {
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #1d3557;
+}
+
+
+.btn-radio input[type="radio"],
+.btn-pele input[type="radio"] {
+  display: none;
+}
+
+
+.opcoes-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-radio {
+  flex: 1;
+  min-width: 105px;
+}
+
+.btn-radio span {
+  display: block;
+  text-align: center;
+  padding: 9px 10px;
+  border: 2px solid #dcdcdc;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.btn-radio span:hover {
+  border-color: #d6282888;
+}
+
+.btn-radio input[type="radio"]:checked + span {
+  border-color: #d62828;
+  background-color: #d62828;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(214, 40, 40, 0.25);
+}
+
+
+.opcoes-cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.cor-circulo {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  outline: 2px solid #cccccc;
+  cursor: pointer;
+  transition: transform 0.2s ease, outline-color 0.2s ease;
+}
+
+.cor-circulo:hover {
+  transform: scale(1.1);
+}
+
+.btn-pele input[type="radio"]:checked + .cor-circulo {
+  outline: 3px solid #d62828;
+  transform: scale(1.15);
+}
+
+
+.btn-confirmar {
+  width: 100%;
+  padding: 13px;
+  margin-top: 4px;
+  background-color: #1d3557;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-confirmar:hover {
+  background-color: #14263f;
+}
+
+
+.secao-cabelo-fem,
+.secao-cabelo-masc {
+  display: none;
+}
+
+.form-personagem:has(input[name="genero"][value="feminino"]:checked) .secao-cabelo-fem {
+  display: block;
+}
+.form-personagem:has(input[name="genero"][value="masculino"]:checked) .secao-cabelo-masc {
+  display: block;
+}
+
+.form-personagem:has(input[name="genero"][value="aleatorio"]:checked) .avatar-misterio {
+  display: flex;
+}
+.form-personagem:has(input[name="genero"][value="aleatorio"]:checked) .secao-cor-cabelo {
+  display: none;
+}
+
+.form-personagem:has(input[name="genero"][value="feminino"]:checked):has(input[value="tom1"]:checked) .pele-feminino-tom1,
+.form-personagem:has(input[name="genero"][value="feminino"]:checked):has(input[value="tom2"]:checked) .pele-feminino-tom2,
+.form-personagem:has(input[name="genero"][value="feminino"]:checked):has(input[value="tom3"]:checked) .pele-feminino-tom3,
+.form-personagem:has(input[name="genero"][value="feminino"]:checked):has(input[value="tom4"]:checked) .pele-feminino-tom4,
+.form-personagem:has(input[name="genero"][value="feminino"]:checked):has(input[value="tom5"]:checked) .pele-feminino-tom5,
+.form-personagem:has(input[name="genero"][value="feminino"]:checked):has(input[value="tom6"]:checked) .pele-feminino-tom6 {
+  display: block;
+}
+
+.form-personagem:has(input[name="genero"][value="masculino"]:checked):has(input[value="tom1"]:checked) .pele-masculino-tom1,
+.form-personagem:has(input[name="genero"][value="masculino"]:checked):has(input[value="tom2"]:checked) .pele-masculino-tom2,
+.form-personagem:has(input[name="genero"][value="masculino"]:checked):has(input[value="tom3"]:checked) .pele-masculino-tom3,
+.form-personagem:has(input[name="genero"][value="masculino"]:checked):has(input[value="tom4"]:checked) .pele-masculino-tom4,
+.form-personagem:has(input[name="genero"][value="masculino"]:checked):has(input[value="tom5"]:checked) .pele-masculino-tom5,
+.form-personagem:has(input[name="genero"][value="masculino"]:checked):has(input[value="tom6"]:checked) .pele-masculino-tom6 {
+  display: block;
+}
+
+
+.form-personagem:has(input[name="genero"][value="feminino"]:checked):has(input[value="sesi"]:checked) .roupa-feminino-sesi,
+.form-personagem:has(input[name="genero"][value="feminino"]:checked):has(input[value="senai"]:checked) .roupa-feminino-senai,
+.form-personagem:has(input[name="genero"][value="masculino"]:checked):has(input[value="sesi"]:checked) .roupa-masculino-sesi,
+.form-personagem:has(input[name="genero"][value="masculino"]:checked):has(input[value="senai"]:checked) .roupa-masculino-senai {
+  display: block;
+}
+
+
+.form-personagem:not(:has(input[value="aleatorio"]:checked)):has(input[value="longo_ondulado"]:checked) .cabelo-longo_ondulado,
+.form-personagem:not(:has(input[value="aleatorio"]:checked)):has(input[value="curto_chanel"]:checked) .cabelo-curto_chanel,
+.form-personagem:not(:has(input[value="aleatorio"]:checked)):has(input[value="rabo_cavalo"]:checked) .cabelo-rabo_cavalo,
+.form-personagem:not(:has(input[value="aleatorio"]:checked)):has(input[value="curto_baguncado"]:checked) .cabelo-curto_baguncado,
+.form-personagem:not(:has(input[value="aleatorio"]:checked)):has(input[value="cacheado"]:checked) .cabelo-cacheado,
+.form-personagem:not(:has(input[value="aleatorio"]:checked)):has(input[value="topete"]:checked) .cabelo-topete {
+  display: block;
+}
+
+
+.form-personagem:has(input[name="cor_cabelo"][value="preto"]:checked) .camada-cabelo,
+.cor-preto {
+  filter: brightness(0.35) contrast(1.2);
+}
+
+.form-personagem:has(input[name="cor_cabelo"][value="castanho"]:checked) .camada-cabelo,
+.cor-castanho {
+  filter: none;
+}
+
+.form-personagem:has(input[name="cor_cabelo"][value="loiro"]:checked) .camada-cabelo,
+.cor-loiro {
+  filter: brightness(1.65) saturate(1.3) hue-rotate(12deg);
+}
+
+.form-personagem:has(input[name="cor_cabelo"][value="ruivo"]:checked) .camada-cabelo,
+.cor-ruivo {
+  filter: saturate(1.8) hue-rotate(-22deg) brightness(0.95);
+}
+.form-personagem {
+  display: grid;
+  grid-template-columns: 240px 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.coluna-avatar,
+.avatar-container {
+  grid-row: 1 / 5;
+  height: 100%;
+  min-height: 360px;
+}
+.grupo-opcao:first-of-type,
+.btn-confirmar {
+  grid-column: 2 / 4;
+}
+.espaco-cavalinho {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 8px;
+}
+
+.espaco-cavalinho img {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+
+  mix-blend-mode: multiply;
+  animation: flutuar 4s ease-in-out infinite;
 }
