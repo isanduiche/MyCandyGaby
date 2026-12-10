@@ -109,7 +109,7 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Cabeçalho azul-marinho e vermelho criado automaticamente dentro do form */
+
 .form-login::before {
   content: "MY CANDY GABY";
   position: absolute;
@@ -127,7 +127,7 @@
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* Subtítulo decorativo logo abaixo da faixa */
+
 .form-login::after {
   content: "★ PORTAL DO ALUNO - ESCOLA SESI ★";
   position: absolute;
@@ -141,12 +141,10 @@
   color: #b08968;
 }
 
-/* Esconde os <br> extras do HTML */
 .form-login br {
   display: none;
 }
 
-/* Labels */
 .form-login label {
   color: #1d3557;
   font-weight: 700;
@@ -157,7 +155,6 @@
   margin-left: 4px;
 }
 
-/* Inputs com destaque caramelo e azul-marinho */
 .form-login input {
   width: 100%;
   padding: 13px 16px;
@@ -184,7 +181,6 @@
   transform: translateY(-1px);
 }
 
-/* Botão principal (Entrar / Registrar) com efeito 3D */
 button.botao {
   width: 100%;
   padding: 14px;
@@ -212,15 +208,13 @@ button.botao:active {
   border-bottom-width: 1px;
 }
 
-/* Área dos botões secundários */
 div.botao {
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 2px dashed #e6ccb2; /* Linha tracejada estilo bilhete/carteirinha */
+  border-top: 2px dashed #e6ccb2;
   text-align: center;
 }
 
-/* Links "Criar Conta" / "Já tenho conta" estilo pílula */
 .botao-secundario {
   display: inline-block;
   color: #1d3557;
