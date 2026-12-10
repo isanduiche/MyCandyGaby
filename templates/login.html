@@ -7,6 +7,19 @@
 
 </head>
 <body class="body">
+<audio id="musica-jogo" autoplay loop>
+  <source src="/static/audio/musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const musicaJogo = document.getElementById('musica-jogo');
+  musicaJogo.volume = 0.5;
+  musicaJogo.play().catch(() => {
+    // Garante que toque ao clicar para digitar o usuário/senha
+    document.addEventListener('click', () => musicaJogo.play(), { once: true });
+  });
+</script>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
