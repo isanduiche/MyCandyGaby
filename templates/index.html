@@ -1,21 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <title>My Candy Gaby</title>
     <link rel="stylesheet" href="../static/style.css">
+    <style>
+      .btn-som {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.9);
+        color: #ff4d8d;
+        border: 2px solid #ff85b3;
+        border-radius: 999px;
+        padding: 10px 18px;
+        font-family: sans-serif;
+        font-weight: bold;
+        font-size: 14px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(255, 77, 141, 0.25);
+      }
+      .btn-som:hover {
+        background: #fff0f7;
+      }
+    </style>
 </head>
-<body onclick="window.location.href='/login'" class="body-capa">
+<body onclick="entrarNoJogo()" class="body-capa">
 
-<audio id="musica-fundo" loop>
+  <!-- Botão no canto superior direito para ligar/desligar a música na capa -->
+  <button type="button" class="btn-som" id="btnSom" onclick="alternarSom(event)">
+    🔇 Tocar Música
+  </button>
+
+  <audio id="musica-fundo" autoplay loop>
     <source src="/static/audio/musica.mp3" type="audio/mpeg">
   </audio>
 
   <script>
-    function iniciarMusica() {
-      const audio = document.getElementById('musica-fundo');
-      audio.volume = 0.5; // Volume em 50% para não assustar
-      audio.play();
+    const audio = document.getElementById('musica-fundo');
+    const btnSom = document.getElementById('btnSom');
+    audio.volume = 0.5;
+
+    // Tenta tocar sozinho (funciona se o navegador já tiver permissão do domínio)
+    audio.play().then(() => {
+      btnSom.textContent = '🔊 Música Ligada';
+    }).catch(() => {
+      btnSom.textContent = '🔇 Clique aqui para ouvir';
+    });
+
+    // Botão para ligar/desligar sem mudar de página (event.stopPropagation impede o clique do body)
+    function alternarSom(event) {
+      event.stopPropagation();
+      if (audio.paused) {
+        audio.play();
+        btnSom.textContent = '🔊 Música Ligada';
+      } else {
+        audio.pause();
+        btnSom.textContent = '🔇 Música Pausada';
+      }
+    }
+
+    // Ao clicar em qualquer outro lugar da capa, entra no login
+    function entrarNoJogo() {
+      window.location.href = '/login';
     }
   </script>
 </body>
