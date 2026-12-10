@@ -1,65 +1,99 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Criar Personagem</title>
-</head>
-<body class="body">
-<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Criar Personagem</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Candy Character</title>
+  <link rel="stylesheet" href="../static/style.css">
 </head>
 <body class="body">
 
   <div class="card">
-    <h2>Crie seu Personagem</h2>
+    <h2>Personalize seu Personagem</h2>
 
     <form method="POST" class="form-personagem">
 
-      <!-- PREVIEW EM CAMADAS (CONTROLADO SÓ PELO CSS) -->
-      <div class="avatar-container">
-        <!-- Camadas de Pele -->
-        <img class="camada camada-pele pele-feminino-tom1" src="{{ url_for('static', filename='personagens/pele/feminino_tom1.png') }}">
-        <img class="camada camada-pele pele-feminino-tom2" src="{{ url_for('static', filename='personagens/pele/feminino_tom2.png') }}">
-        <img class="camada camada-pele pele-feminino-tom3" src="{{ url_for('static', filename='personagens/pele/feminino_tom3.png') }}">
-        <img class="camada camada-pele pele-feminino-tom4" src="{{ url_for('static', filename='personagens/pele/feminino_tom4.png') }}">
-        <img class="camada camada-pele pele-feminino-tom5" src="{{ url_for('static', filename='personagens/pele/feminino_tom5.png') }}">
-        <img class="camada camada-pele pele-feminino-tom6" src="{{ url_for('static', filename='personagens/pele/feminino_tom6.png') }}">
+      <!-- COLUNA ESQUERDA: VISUALIZAÇÃO DO PERSONAGEM -->
+      <div class="coluna-avatar">
+        <div class="avatar-container">
 
-        <img class="camada camada-pele pele-masculino-tom1" src="{{ url_for('static', filename='personagens/pele/masculino_tom1.png') }}">
-        <img class="camada camada-pele pele-masculino-tom2" src="{{ url_for('static', filename='personagens/pele/masculino_tom2.png') }}">
-        <img class="camada camada-pele pele-masculino-tom3" src="{{ url_for('static', filename='personagens/pele/masculino_tom3.png') }}">
-        <img class="camada camada-pele pele-masculino-tom4" src="{{ url_for('static', filename='personagens/pele/masculino_tom4.png') }}">
-        <img class="camada camada-pele pele-masculino-tom5" src="{{ url_for('static', filename='personagens/pele/masculino_tom5.png') }}">
-        <img class="camada camada-pele pele-masculino-tom6" src="{{ url_for('static', filename='personagens/pele/masculino_tom6.png') }}">
+          <!-- Texto exibido enquanto faltar alguma opção -->
+          <div class="aviso-escolha">
+            Selecione todas as 5 opções ao lado para visualizar seu personagem
+          </div>
 
-        <!-- Camadas de Uniforme -->
-        <img class="camada camada-roupa roupa-feminino-sesi"   src="{{ url_for('static', filename='personagens/roupa/feminino_sesi.png') }}">
-        <img class="camada camada-roupa roupa-feminino-senai"  src="{{ url_for('static', filename='personagens/roupa/feminino_senai.png') }}">
-        <img class="camada camada-roupa roupa-masculino-sesi"  src="{{ url_for('static', filename='personagens/roupa/masculino_sesi.png') }}">
-        <img class="camada camada-roupa roupa-masculino-senai" src="{{ url_for('static', filename='personagens/roupa/masculino_senai.png') }}">
+          <!-- Caixa surpresa quando marcar Aleatório -->
+          <div class="avatar-misterio">?</div>
 
-        <!-- Camadas de Cabelo -->
-        <img class="camada camada-cabelo cabelo-longo_ondulado"  src="{{ url_for('static', filename='personagens/cabelo/longo_ondulado.png') }}">
-        <img class="camada camada-cabelo cabelo-curto_chanel"    src="{{ url_for('static', filename='personagens/cabelo/curto_chanel.png') }}">
-        <img class="camada camada-cabelo cabelo-rabo_cavalo"     src="{{ url_for('static', filename='personagens/cabelo/rabo_cavalo.png') }}">
-        <img class="camada camada-cabelo cabelo-curto_baguncado" src="{{ url_for('static', filename='personagens/cabelo/curto_baguncado.png') }}">
-        <img class="camada camada-cabelo cabelo-cacheado"        src="{{ url_for('static', filename='personagens/cabelo/cacheado.png') }}">
-        <img class="camada camada-cabelo cabelo-topete"          src="{{ url_for('static', filename='personagens/cabelo/topete.png') }}">
+          <!-- TOM 1 -->
+          <img class="personagem-pronto" data-comb="feminino_tom1_longo_ondulado_ruivo_senai"    src="/static/personagem_fem/feminino_tom1_longo_ondulado_ruivo_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom1_longo_ondulado_ruivo_sesi"     src="/static/personagem_fem/feminino_tom1_longo_ondulado_ruivo_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom1_longo_ondulado_loiro_senai"    src="/static/personagem_fem/feminino_tom1_longo_ondulado_loiro_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom1_longo_ondulado_loiro_sesi"     src="/static/personagem_fem/feminino_tom1_longo_ondulado_loiro_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom1_longo_ondulado_preto_senai"    src="/static/personagem_fem/feminino_tom1_longo_ondulado_preto_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom1_longo_ondulado_preto_sesi"     src="/static/personagem_fem/feminino_tom1_longo_ondulado_preto_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom1_longo_ondulado_castanho_senai" src="/static/personagem_fem/feminino_tom1_longo_ondulado_castanho_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom1_longo_ondulado_castanho_sesi"  src="/static/personagem_fem/feminino_tom1_longo_ondulado_castanho_sesi.png">
 
-        <!-- Caixa Surpresa para Aleatório -->
-        <div class="avatar-misterio">?</div>
+          <!-- TOM 2 -->
+          <img class="personagem-pronto" data-comb="feminino_tom2_longo_ondulado_ruivo_senai"    src="/static/personagem_fem/feminino_tom2_longo_ondulado_ruivo_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom2_longo_ondulado_ruivo_sesi"     src="/static/personagem_fem/feminino_tom2_longo_ondulado_ruivo_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom2_longo_ondulado_loiro_senai"    src="/static/personagem_fem/feminino_tom2_longo_ondulado_loiro_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom2_longo_ondulado_loiro_sesi"     src="/static/personagem_fem/feminino_tom2_longo_ondulado_loiro_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom2_longo_ondulado_preto_senai"    src="/static/personagem_fem/feminino_tom2_longo_ondulado_preto_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom2_longo_ondulado_preto_sesi"     src="/static/personagem_fem/feminino_tom2_longo_ondulado_preto_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom2_longo_ondulado_castanho_senai" src="/static/personagem_fem/feminino_tom2_longo_ondulado_castanho_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom2_longo_ondulado_castanho_sesi"  src="/static/personagem_fem/feminino_tom2_longo_ondulado_castanho_sesi.png">
+
+          <!-- TOM 3 -->
+          <img class="personagem-pronto" data-comb="feminino_tom3_longo_ondulado_ruivo_senai"    src="/static/personagem_fem/feminino_tom3_longo_ondulado_ruivo_senai.jpeg">
+          <img class="personagem-pronto" data-comb="feminino_tom3_longo_ondulado_ruivo_sesi"     src="/static/personagem_fem/feminino_tom3_longo_ondulado_ruivo_sesi.jpeg">
+          <img class="personagem-pronto" data-comb="feminino_tom3_longo_ondulado_loiro_senai"    src="/static/personagem_fem/feminino_tom3_longo_ondulado_loiro_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom3_longo_ondulado_loiro_sesi"     src="/static/personagem_fem/feminino_tom3_longo_ondulado_loiro_sesi.jpeg">
+          <img class="personagem-pronto" data-comb="feminino_tom3_longo_ondulado_preto_senai"    src="/static/personagem_fem/feminino_tom3_longo_ondulado_preto_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom3_longo_ondulado_preto_sesi"     src="/static/personagem_fem/feminino_tom3_longo_ondulado_preto_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom3_longo_ondulado_castanho_senai" src="/static/personagem_fem/feminino_tom3_longo_ondulado_castanho_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom3_longo_ondulado_castanho_sesi"  src="/static/personagem_fem/feminino_tom3_longo_ondulado_castanho_sesi.png">
+
+          <!-- TOM 4 -->
+          <img class="personagem-pronto" data-comb="feminino_tom4_longo_ondulado_ruivo_senai"    src="/static/personagem_fem/feminino_tom4_longo_ondulado_ruivo_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom4_longo_ondulado_ruivo_sesi"     src="/static/personagem_fem/feminino_tom4_longo_ondulado_ruivo_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom4_longo_ondulado_loiro_senai"    src="/static/personagem_fem/feminino_tom4_longo_ondulado_loiro_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom4_longo_ondulado_loiro_sesi"     src="/static/personagem_fem/feminino_tom4_longo_ondulado_loiro_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom4_longo_ondulado_preto_senai"    src="/static/personagem_fem/feminino_tom4_longo_ondulado_preto_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom4_longo_ondulado_preto_sesi"     src="/static/personagem_fem/feminino_tom4_longo_ondulado_preto_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom4_longo_ondulado_castanho_senai" src="/static/personagem_fem/feminino_tom4_longo_ondulado_castanho_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom4_longo_ondulado_castanho_sesi"  src="/static/personagem_fem/feminino_tom4_longo_ondulado_castanho_sesi.png">
+
+          <!-- TOM 5 -->
+          <img class="personagem-pronto" data-comb="feminino_tom5_longo_ondulado_ruivo_senai"    src="/static/personagem_fem/feminino_tom5_longo_ondulado_ruivo_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom5_longo_ondulado_ruivo_sesi"     src="/static/personagem_fem/feminino_tom5_longo_ondulado_ruivo_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom5_longo_ondulado_loiro_senai"    src="/static/personagem_fem/feminino_tom5_longo_ondulado_loiro_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom5_longo_ondulado_loiro_sesi"     src="/static/personagem_fem/feminino_tom5_longo_ondulado_loiro_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom5_longo_ondulado_preto_senai"    src="/static/personagem_fem/feminino_tom5_longo_ondulado_preto_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom5_longo_ondulado_preto_sesi"     src="/static/personagem_fem/feminino_tom5_longo_ondulado_preto_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom5_longo_ondulado_castanho_senai" src="/static/personagem_fem/feminino_tom5_longo_ondulado_castanho_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom5_longo_ondulado_castanho_sesi"  src="/static/personagem_fem/feminino_tom5_longo_ondulado_castanho_sesi.png">
+
+          <!-- TOM 6 -->
+          <img class="personagem-pronto" data-comb="feminino_tom6_longo_ondulado_ruivo_senai"    src="/static/personagem_fem/feminino_tom6_longo_ondulado_ruivo_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom6_longo_ondulado_ruivo_sesi"     src="/static/personagem_fem/feminino_tom6_longo_ondulado_ruivo_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom6_longo_ondulado_loiro_senai"    src="/static/personagem_fem/feminino_tom6_longo_ondulado_loiro_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom6_longo_ondulado_loiro_sesi"     src="/static/personagem_fem/feminino_tom6_longo_ondulado_loiro_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom6_longo_ondulado_preto_senai"    src="/static/personagem_fem/feminino_tom6_longo_ondulado_preto_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom6_longo_ondulado_preto_sesi"     src="/static/personagem_fem/feminino_tom6_longo_ondulado_preto_sesi.png">
+          <img class="personagem-pronto" data-comb="feminino_tom6_longo_ondulado_castanho_senai" src="/static/personagem_fem/feminino_tom6_longo_ondulado_castanho_senai.png">
+          <img class="personagem-pronto" data-comb="feminino_tom6_longo_ondulado_castanho_sesi"  src="/static/personagem_fem/feminino_tom6_longo_ondulado_castanho_sesi.png">
+
+        </div>
       </div>
 
-      <!-- 1. GÊNERO -->
-      <div class="grupo-opcao">
-        <p class="titulo-opcao">Gênero:</p>
+      <!-- 1. GÊNERO (Ocupa as 2 colunas da direita) -->
+      <div class="grupo-opcao grupo-largura-total">
+        <p class="titulo-opcao">1. Gênero</p>
         <div class="opcoes-botoes">
           <label class="btn-radio">
-            <input type="radio" name="genero" value="feminino" checked>
+            <input type="radio" name="genero" value="feminino" required>
             <span>Feminino</span>
           </label>
           <label class="btn-radio">
@@ -75,10 +109,10 @@
 
       <!-- 2. TOM DE PELE -->
       <div class="grupo-opcao">
-        <p class="titulo-opcao">Tom de Pele:</p>
-        <div class="opcoes-pele">
+        <p class="titulo-opcao">2. Tom de Pele</p>
+        <div class="opcoes-cores">
           <label class="btn-pele" title="Muito Claro">
-            <input type="radio" name="pele" value="tom1" checked>
+            <input type="radio" name="pele" value="tom1" required>
             <span class="cor-circulo" style="background-color: #fde7d6;"></span>
           </label>
           <label class="btn-pele" title="Claro">
@@ -104,12 +138,12 @@
         </div>
       </div>
 
-      <!-- 3. CABELOS FEMININOS (SÓ APARECE SE FEMININO ESTIVER MARCADO) -->
+      <!-- 3A. ESTILO DE CABELO (FEMININO) -->
       <div class="grupo-opcao secao-cabelo-fem">
-        <p class="titulo-opcao">Estilo de Cabelo:</p>
+        <p class="titulo-opcao">3. Estilo de Cabelo</p>
         <div class="opcoes-botoes">
           <label class="btn-radio">
-            <input type="radio" name="cabelo" value="longo_ondulado" checked>
+            <input type="radio" name="cabelo" value="longo_ondulado">
             <span>Longo Ondulado</span>
           </label>
           <label class="btn-radio">
@@ -123,9 +157,9 @@
         </div>
       </div>
 
-
+      <!-- 3B. ESTILO DE CABELO (MASCULINO) -->
       <div class="grupo-opcao secao-cabelo-masc">
-        <p class="titulo-opcao">Estilo de Cabelo:</p>
+        <p class="titulo-opcao">3. Estilo de Cabelo</p>
         <div class="opcoes-botoes">
           <label class="btn-radio">
             <input type="radio" name="cabelo" value="curto_baguncado">
@@ -142,37 +176,35 @@
         </div>
       </div>
 
-        <div class="grupo-opcao">
-          <p class="titulo-opcao">Cor do Cabelo:</p>
-          <div class="opcoes-pele">
-            <label class="btn-pele" title="Preto">
-              <input type="radio" name="cor_cabelo" value="preto">
-              <span class="cor-circulo" style="background-color: #1c1c1c;"></span>
-            </label>
-
-            <label class="btn-pele" title="Castanho">
-              <input type="radio" name="cor_cabelo" value="castanho" checked>
-              <span class="cor-circulo" style="background-color: #5c3824;"></span>
-            </label>
-
-            <label class="btn-pele" title="Loiro">
-              <input type="radio" name="cor_cabelo" value="loiro">
-              <span class="cor-circulo" style="background-color: #e6be6c;"></span>
-            </label>
-
-            <label class="btn-pele" title="Ruivo">
-              <input type="radio" name="cor_cabelo" value="ruivo">
-              <span class="cor-circulo" style="background-color: #b53d1d;"></span>
-            </label>
-          </div>
+      <!-- 4. COR DO CABELO -->
+      <div class="grupo-opcao secao-cor-cabelo">
+        <p class="titulo-opcao">4. Cor do Cabelo</p>
+        <div class="opcoes-cores">
+          <label class="btn-pele" title="Preto">
+            <input type="radio" name="cor_cabelo" value="preto">
+            <span class="cor-circulo" style="background-color: #1c1c1c;"></span>
+          </label>
+          <label class="btn-pele" title="Castanho">
+            <input type="radio" name="cor_cabelo" value="castanho">
+            <span class="cor-circulo" style="background-color: #5c3824;"></span>
+          </label>
+          <label class="btn-pele" title="Loiro">
+            <input type="radio" name="cor_cabelo" value="loiro">
+            <span class="cor-circulo" style="background-color: #e6be6c;"></span>
+          </label>
+          <label class="btn-pele" title="Ruivo">
+            <input type="radio" name="cor_cabelo" value="ruivo">
+            <span class="cor-circulo" style="background-color: #b53d1d;"></span>
+          </label>
         </div>
+      </div>
 
-
+      <!-- 5. UNIFORME -->
       <div class="grupo-opcao">
-        <p class="titulo-opcao">Uniforme:</p>
+        <p class="titulo-opcao">5. Uniforme</p>
         <div class="opcoes-botoes">
           <label class="btn-radio">
-            <input type="radio" name="roupa" value="sesi" checked>
+            <input type="radio" name="roupa" value="sesi" required>
             <span>Polo SESI</span>
           </label>
           <label class="btn-radio">
@@ -182,15 +214,12 @@
         </div>
       </div>
 
-        <div class="espaco-cavalinho">
-          <img src="/static/img/cavalinho.jpg" alt="Mascote Cavalinho">
-        </div>
+      <!-- BOTÃO CONFIRMAR -->
       <button type="submit" class="btn-confirmar">Confirmar e Jogar</button>
+
     </form>
   </div>
 
 </body>
 </html>
 
-</body>
-</html>

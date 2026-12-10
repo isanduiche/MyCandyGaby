@@ -576,3 +576,304 @@ div.botao {
   mix-blend-mode: multiply;
   animation: flutuar 4s ease-in-out infinite;
 }
+
+/* CARD E GRID DE 3 COLUNAS */
+.card {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(29, 53, 87, 0.15);
+  border: 2px solid #e6394622;
+  padding: 22px 28px;
+  width: 100%;
+  max-width: 880px;
+  box-sizing: border-box;
+}
+
+.card h2 {
+  text-align: center;
+  color: #1d3557;
+  font-size: 22px;
+  margin: 0 0 18px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f7ede2;
+}
+
+.form-personagem {
+  display: grid;
+  grid-template-columns: 240px 1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+@media (max-width: 760px) {
+  .form-personagem {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* COLUNA DO AVATAR (OCUPA TODA A ALTURA DA ESQUERDA) */
+.coluna-avatar {
+  grid-row: 1 / 6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #fdf8f2 0%, #f3e5d8 100%);
+  border: 2px solid #e0cbb8;
+  border-radius: 16px;
+  padding: 12px;
+  min-height: 360px;
+}
+
+.avatar-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.personagem-pronto {
+  display: none;
+  width: 100%;
+  height: 330px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.aviso-escolha {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  color: #8c7a6b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.avatar-misterio {
+  display: none;
+  width: 180px;
+  height: 260px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px dashed #1d3557;
+  color: #1d3557;
+  font-size: 72px;
+  font-weight: bold;
+  justify-content: center;
+  align-items: center;
+}
+
+/* GRUPOS DE OPÇÕES */
+.grupo-largura-total,
+.btn-confirmar {
+  grid-column: 2 / 4;
+}
+
+.grupo-opcao {
+  background: #fafafa;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.titulo-opcao {
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 8px 0;
+  color: #1d3557;
+}
+
+.btn-radio input[type="radio"],
+.btn-pele input[type="radio"] {
+  display: none;
+}
+
+.opcoes-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-radio {
+  flex: 1;
+  min-width: 90px;
+}
+
+.btn-radio span {
+  display: block;
+  text-align: center;
+  padding: 8px 6px;
+  border: 2px solid #dcdcdc;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.btn-radio input[type="radio"]:checked + span {
+  border-color: #d62828;
+  background-color: #d62828;
+  color: #fff;
+}
+
+.opcoes-cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.cor-circulo {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  outline: 2px solid #cccccc;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-pele input[type="radio"]:checked + .cor-circulo {
+  outline: 3px solid #d62828;
+  transform: scale(1.15);
+}
+
+/* ESPAÇO DO CAVALINHO */
+.espaco-cavalinho {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+}
+
+.espaco-cavalinho img {
+  width: 95px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* BOTÃO CONFIRMAR */
+.btn-confirmar {
+  width: 100%;
+  padding: 12px;
+  background-color: #1d3557;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.btn-confirmar:hover {
+  background-color: #14263f;
+}
+
+/* =========================================================
+   REGRAS DE EXIBIÇÃO SEM JAVASCRIPT
+   ========================================================= */
+.secao-cabelo-fem,
+.secao-cabelo-masc {
+  display: none;
+}
+
+.form-personagem:has(input[name="genero"][value="feminino"]:checked) .secao-cabelo-fem {
+  display: block;
+}
+.form-personagem:has(input[name="genero"][value="masculino"]:checked) .secao-cabelo-masc {
+  display: block;
+}
+
+.form-personagem:has(input[name="genero"][value="aleatorio"]:checked) .avatar-misterio {
+  display: flex;
+}
+.form-personagem:has(input[name="genero"][value="aleatorio"]:checked) .secao-cor-cabelo {
+  display: none;
+}
+
+/* Esconde o texto de aviso só depois que TODAS as 5 opções forem marcadas (ou Aleatório) */
+.form-personagem:has(input[name="genero"]:checked):has(input[name="pele"]:checked):has(input[name="cabelo"]:checked):has(input[name="cor_cabelo"]:checked):has(input[name="roupa"]:checked) .aviso-escolha,
+.form-personagem:has(input[name="genero"][value="aleatorio"]:checked) .aviso-escolha {
+  display: none;
+}
+
+/* TOM 1 */
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom1"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom1_longo_ondulado_ruivo_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom1"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom1_longo_ondulado_ruivo_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom1"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom1_longo_ondulado_loiro_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom1"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom1_longo_ondulado_loiro_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom1"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom1_longo_ondulado_preto_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom1"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom1_longo_ondulado_preto_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom1"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom1_longo_ondulado_castanho_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom1"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom1_longo_ondulado_castanho_sesi"] {
+  display: block;
+}
+/* TOM 2 */
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom2"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom2_longo_ondulado_ruivo_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom2"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom2_longo_ondulado_ruivo_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom2"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom2_longo_ondulado_loiro_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom2"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom2_longo_ondulado_loiro_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom2"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom2_longo_ondulado_preto_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom2"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom2_longo_ondulado_preto_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom2"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom2_longo_ondulado_castanho_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom2"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom2_longo_ondulado_castanho_sesi"] {
+  display: block;
+}
+/* TOM 3 */
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom3"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom3_longo_ondulado_ruivo_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom3"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom3_longo_ondulado_ruivo_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom3"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom3_longo_ondulado_loiro_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom3"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom3_longo_ondulado_loiro_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom3"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom3_longo_ondulado_preto_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom3"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom3_longo_ondulado_preto_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom3"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom3_longo_ondulado_castanho_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom3"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom3_longo_ondulado_castanho_sesi"] {
+  display: block;
+}
+/* TOM 4 */
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom4"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom4_longo_ondulado_ruivo_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom4"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom4_longo_ondulado_ruivo_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom4"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom4_longo_ondulado_loiro_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom4"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom4_longo_ondulado_loiro_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom4"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom4_longo_ondulado_preto_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom4"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom4_longo_ondulado_preto_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom4"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom4_longo_ondulado_castanho_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom4"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom4_longo_ondulado_castanho_sesi"] {
+  display: block;
+}
+/* TOM 5 */
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom5"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom5_longo_ondulado_ruivo_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom5"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom5_longo_ondulado_ruivo_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom5"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom5_longo_ondulado_loiro_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom5"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom5_longo_ondulado_loiro_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom5"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom5_longo_ondulado_preto_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom5"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom5_longo_ondulado_preto_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom5"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom5_longo_ondulado_castanho_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom5"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom5_longo_ondulado_castanho_sesi"] {
+  display: block;
+}
+/* TOM 6 */
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom6"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom6_longo_ondulado_ruivo_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom6"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="ruivo"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom6_longo_ondulado_ruivo_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom6"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom6_longo_ondulado_loiro_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom6"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="loiro"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom6_longo_ondulado_loiro_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom6"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom6_longo_ondulado_preto_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom6"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="preto"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom6_longo_ondulado_preto_sesi"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom6"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="senai"]:checked) img[data-comb="feminino_tom6_longo_ondulado_castanho_senai"],
+.form-personagem:has(input[value="feminino"]:checked):has(input[value="tom6"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom6_longo_ondulado_castanho_sesi"] {
+  display: block;
+}

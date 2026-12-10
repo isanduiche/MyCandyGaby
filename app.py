@@ -1,4 +1,7 @@
 import random
+
+from sqlalchemy.orm import Session
+
 from database import *
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, flash, g, app, session
@@ -51,7 +54,7 @@ def login():
 
         if usuario_resultado and usuario_resultado.check_password(senha):
             login_user(usuario_resultado)
-            return redirect(url_for('criar_personagem'))
+            return redirect(url_for('jogo'))
         else:
             flash('Falha na autenticação: Email e senha inválidos!', 'error')
 
@@ -96,7 +99,7 @@ def registro():
             db_session.add(novo_usuario)
             db_session.commit()
             flash('Usuário cadastrado com sucesso!', 'success')
-            return redirect(url_for('jogo'))
+            return redirect(url_for('login'))
         except SQLAlchemyError as e:
             print(f'SQLAlchemyError: {e}')
             flash('Falha no banco de dados!', 'error')
@@ -107,7 +110,7 @@ def registro():
             return redirect(url_for('registro'))
 
 
-    return render_template('registro.html')
+    return render_template('login.html')
 
 @app.route('/')
 def index():
@@ -154,18 +157,29 @@ def criar_personagem():
     elif genero == "feminino" and cabelo not in cabelos_fem:
       cabelo = "longo_ondulado"
 
-    current_user.genero = genero
-    current_user.pele = pele
-    current_user.cabelo = cabelo
-    current_user.cor_cabelo = cor_cabelo
-    current_user.roupa = roupa
-    current_user.cena_atual = 1
+    from sqlalchemy import update
+    from sqlalchemy.orm import Session
 
-    db_session.commit(criar_personagem)
+    with Session(engine) as session:
+        comando = (
+            update(Usuario)
+            .where(Usuario.id == current_user.id)
+            .values(
+                genero=genero,
+                pele=pele,
+                cabelo=cabelo,
+                cor_cabelo=cor_cabelo,
+                roupa=roupa,
+                cena_atual=1,
+            )
+        )
+        session.execute(comando)
+        session.commit()
 
     return redirect(url_for("jogo"))
 
   return render_template("criar_personagem.html")
+
 
 @app.route("/jogo")
 @login_required
