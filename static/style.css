@@ -245,3 +245,30 @@ div.botao {
   height: 100vh;
   cursor: pointer;
 }
+
+.btn-som {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  background-color: rgba(247, 237, 226, 0.72); /* Creme translúcido */
+  backdrop-filter: blur(6px); /* Efeito vidro suave */
+  color: #1d3557;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border: 1.5px solid rgba(29, 53, 87, 0.35);
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  opacity: 0.85;
+  transition: all 0.2s ease;
+}
+
+.btn-som:hover {
+  opacity: 1;
+  background-color: #1d3557;
+  color: #ffffff;
+  border-color: #d62828;
+}
