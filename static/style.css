@@ -785,7 +785,7 @@ div.botao {
 }
 
 /* =========================================================
-   REGRAS DE EXIBIÇÃO SEM JAVASCRIPT
+   Personagens
    ========================================================= */
 .secao-cabelo-fem,
 .secao-cabelo-masc {
@@ -878,3 +878,5 @@ div.botao {
 .form-personagem:has(input[value="feminino"]:checked):has(input[value="tom6"]:checked):has(input[value="longo_ondulado"]:checked):has(input[value="castanho"]:checked):has(input[value="sesi"]:checked) img[data-comb="feminino_tom6_longo_ondulado_castanho_sesi"] {
   display: block;
 }
+
+
